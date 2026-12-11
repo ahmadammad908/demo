@@ -553,5 +553,13 @@ if(e.key==='Tab'){var fs=[].slice.call(bk.querySelectorAll('button,input,textare
 if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 })();
 </script>
+<script>
+/* Light deterrent only: blocks right-click and common DevTools / View Source shortcuts. Cannot fully prevent inspection. */
+(function(){
+addEventListener('contextmenu',function(e){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
+addEventListener('keydown',function(e){var c=e.ctrlKey||e.metaKey,k=e.code;
+if(k==='F12'||(c&&e.shiftKey&&/^Key[IJC]$/.test(k))||(c&&e.altKey&&/^Key[IJU]$/.test(k))||(c&&k==='KeyU')){e.preventDefault();e.stopPropagation()}},true);
+})();
+</script>
 </body>
 </html>
