@@ -458,6 +458,39 @@ footer p{color:var(--mut);margin-top:12px}
 .thanks p{color:var(--mut);margin:10px 0 20px}
 form.sent>:not(.thanks){display:none}
 form.sent .thanks{display:block}
+
+@media(min-width:1440px){
+  .wrap{max-width:1500px;padding:0 64px}
+  nav{padding-left:max(64px,calc((100% - 1500px)/2 + 64px));padding-right:max(64px,calc((100% - 1500px)/2 + 64px))}
+  .logo{font-size:34px}
+  .links{font-size:15px;gap:36px}
+  .nav-book{font-size:14px;padding:12px 24px}
+  .ann{font-size:13px}
+
+  .hero{min-height:100vh;display:flex;align-items:center}
+  .hero>.wrap{width:100%;grid-template-columns:1fr auto;gap:80px}
+  .tk{width:340px;zoom:1.25;margin-right:12px}
+  h1{font-size:150px}
+  h2{font-size:104px}
+  h3{font-size:42px}
+  .lead{font-size:21px;max-width:680px}
+  .hero .btn{font-size:16px;padding:18px 34px}
+
+  .about .big{font-size:38px;max-width:1150px}
+  .svc li b{font-size:48px}
+  .vis{height:230px}
+  .panel p,.case p,.step p{font-size:18px}
+  .bars{height:300px}
+  .mw{zoom:1.2}
+  .cv{min-height:540px}
+  blockquote{font-size:56px;max-width:1150px}
+  .ins b{font-size:32px}
+}
+@media(min-width:2200px){
+  body{zoom:1.35}
+  .hero{min-height:70vh}
+  .bk-box{max-height:calc(70svh - 32px)}
+}
 </style>
 </head>
 <body>
