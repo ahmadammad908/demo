@@ -145,7 +145,8 @@
         transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
                     top 0.35s, background 0.35s, border-color 0.35s;
       }
-      nav.hide { transform: translate(-50%, -150%); }
+      /* The navbar stays pinned and visible throughout the page. */
+      nav.hide { transform: translateX(-50%); }
       nav.stuck {
         top: calc(8px + env(safe-area-inset-top, 0px));
         background: var(--nav-bg-stuck);
@@ -1281,7 +1282,93 @@
           color-mix(in srgb, var(--acc) 16%, var(--bg2)) 100%
         );
       }
-    </style>
+    
+      /* Mobile services: compact selectable cards */
+      @media (max-width: 820px) {
+        #services .svc {
+          grid-template-columns: 1fr;
+          gap: 22px;
+          margin-top: 34px;
+        }
+        #services .svc ol {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+          border: 0;
+        }
+        #services .svc li {
+          min-width: 0;
+          min-height: 112px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: flex-start;
+          gap: 13px;
+          padding: 15px 36px 16px 15px;
+          border: 1px solid var(--line);
+          border-radius: 15px;
+          background: var(--bg2);
+          overflow: hidden;
+        }
+        #services .svc li::before {
+          background: var(--acc);
+          opacity: 0;
+          transform: none;
+        }
+        #services .svc li::after {
+          position: absolute;
+          top: 13px;
+          right: 13px;
+          margin: 0;
+          font-size: 17px;
+          opacity: .45;
+          transform: none;
+        }
+        #services .svc li small {
+          width: auto;
+          font-size: 11px;
+          letter-spacing: .1em;
+          color: var(--acc);
+        }
+        #services .svc li b {
+          max-width: 100%;
+          font-size: clamp(15px, 2.5vw, 19px);
+          line-height: 1.2;
+          letter-spacing: -.035em;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        #services .svc li.on,
+        #services .svc li:hover,
+        #services .svc li:focus-visible {
+          padding: 15px 36px 16px 15px;
+          border-color: var(--acc);
+          box-shadow: 0 8px 24px rgba(0,0,0,.06);
+        }
+        #services .svc li.on::before,
+        #services .svc li:hover::before,
+        #services .svc li:focus-visible::before { opacity: .07; }
+        #services .svc li.on::after,
+        #services .svc li:hover::after,
+        #services .svc li:focus-visible::after { opacity: 1; }
+        #services .panel {
+          position: relative;
+          top: auto;
+          min-height: 0;
+          padding: 18px;
+          border-radius: 18px;
+        }
+        #services .panel .vis { height: 175px; }
+        #services .panel h3 { margin-top: 18px; font-size: 24px; }
+      }
+      @media (max-width: 380px) {
+        #services .svc ol { grid-template-columns: 1fr; }
+        #services .svc li { min-height: 88px; flex-direction: row; align-items: center; gap: 12px; }
+        #services .svc li b { padding-right: 8px; font-size: 17px; }
+        #services .svc li small { flex: none; }
+        #services .panel .vis { height: 155px; }
+      }
+</style>
   </head>
   <body>
     <div id="loader" aria-hidden="true">
@@ -1505,7 +1592,7 @@
           </div>
           <div>
             <small class="acc">Industry</small>
-            <h3>Case Study One</h3>
+            <h3>Case Study 01</h3>
             <div class="tags">
               <span>LinkedIn Outreach</span><span>Appointment Setting</span>
             </div>
@@ -1544,7 +1631,7 @@
           </div>
           <div>
             <small class="acc">Industry</small>
-            <h3>Case Study Two</h3>
+            <h3>Case Study 02</h3>
             <div class="tags"><span>Email Marketing</span><span>CRM</span></div>
             <p>
               Short project description goes here. Add the real brief, approach
@@ -1566,7 +1653,7 @@
           </div>
           <div>
             <small class="acc">Industry</small>
-            <h3>Case Study Three</h3>
+            <h3>Case Study 03</h3>
             <div class="tags"><span>Data Entry &amp; Google Sheets</span></div>
             <p>
               Short project description goes here. Add the real brief, approach
@@ -2124,12 +2211,10 @@
           nl.forEach(function (a) {
             a.classList.toggle("act", a.getAttribute("href") === "#" + cur);
           });
-          if (!m.classList.contains("open") && Math.abs(y - ly) > 8) {
-            if (y > ly && y > 240) nv.classList.add("hide");
-            else nv.classList.remove("hide");
-            ly = y;
-          }
-          nv.classList.toggle("stuck", y > 240);
+          // Keep the navigation visible while scrolling in either direction.
+          nv.classList.remove("hide");
+          nv.classList.toggle("stuck", y > 24);
+          ly = y;
         }
         addEventListener("scroll", spy, { passive: true });
         spy();
@@ -2630,6 +2715,118 @@
     .bub { max-width: 88%; }
     .st-kpi > span { font-size: 11px; }
   }
+      /* ---------- Layout consistency / responsive safety ---------- */
+      .wrap { width: 100%; }
+      .split > *, .svc > *, .case > *, .fg > * { min-width: 0; }
+      section[id], header[id] { scroll-margin-top: 104px; }
+      @media (max-width: 820px) {
+        .split, .svc, .case { min-width: 0; }
+      }
+
+      /* Services section refinement — original concept and palette preserved */
+      #services .svc {
+        align-items: start;
+        gap: clamp(28px, 5.5vw, 88px);
+        margin-top: clamp(38px, 5vw, 70px);
+      }
+      #services .svc ol {
+        margin: 0;
+        border-top: 1px solid var(--line);
+      }
+      #services .svc li {
+        position: relative;
+        min-height: 86px;
+        gap: clamp(14px, 2vw, 24px);
+        padding: 20px 18px 20px 4px;
+        border-top: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        overflow: hidden;
+      }
+      #services .svc li::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--bg2);
+        opacity: 0;
+        transform: translateX(-12px);
+        transition: opacity .3s ease, transform .35s ease;
+        pointer-events: none;
+      }
+      #services .svc li::after {
+        content: "↗";
+        position: relative;
+        margin-left: auto;
+        flex: none;
+        color: var(--acc);
+        font-size: 20px;
+        opacity: 0;
+        transform: translate(-6px, 5px);
+        transition: opacity .3s ease, transform .3s ease;
+      }
+      #services .svc li > * { position: relative; z-index: 1; }
+      #services .svc li small {
+        width: 30px;
+        font-size: 12px;
+        letter-spacing: .08em;
+      }
+      #services .svc li b {
+        font-size: clamp(18px, 2.7vw, 34px);
+        line-height: 1.15;
+        white-space: normal;
+      }
+      #services .svc li.on,
+      #services .svc li:hover,
+      #services .svc li:focus-visible {
+        padding-left: 16px;
+        color: var(--fg);
+        outline: none;
+      }
+      #services .svc li.on::before,
+      #services .svc li:hover::before,
+      #services .svc li:focus-visible::before {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      #services .svc li.on::after,
+      #services .svc li:hover::after,
+      #services .svc li:focus-visible::after {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+      #services .panel {
+        top: 112px;
+        min-height: 470px;
+        padding: clamp(20px, 2.6vw, 32px);
+        border-radius: 22px;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, .07);
+      }
+      #services .panel .vis {
+        height: clamp(190px, 19vw, 230px);
+        border-radius: 16px;
+        background-image: radial-gradient(circle at 50% 45%, rgba(59,111,224,.09), transparent 65%);
+      }
+      #services .panel h3 {
+        font-size: clamp(25px, 2.5vw, 32px);
+        line-height: 1.12;
+        margin: 24px 0 10px;
+      }
+      #services .panel p { max-width: 48ch; line-height: 1.75; }
+      #services .panel a { font-size: 14px; }
+      @media (max-width: 820px) {
+        #services .svc { gap: 28px; }
+        #services .svc li { min-height: 72px; padding: 16px 10px 16px 2px; }
+        #services .svc li.on,
+        #services .svc li:hover,
+        #services .svc li:focus-visible { padding-left: 10px; }
+        #services .panel { min-height: 0; position: relative; top: auto; }
+        #services .panel .vis { height: 190px; }
+      }
+      @media (max-width: 520px) {
+        #services .svc li b { font-size: clamp(17px, 5vw, 24px); }
+        #services .panel { padding: 18px; border-radius: 18px; }
+      }
+
 </style>
 <script>
   (function () {
@@ -2669,13 +2866,7 @@
 
     var small = window.matchMedia("(max-width: 820px)");
 
-    /* Mobile: service tap karne par detail card tak scroll */
-    var panel = document.querySelector(".panel");
-    document.querySelectorAll("#svcList li").forEach(function (li) {
-      li.addEventListener("click", function () {
-        if (small.matches) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-    });
+    /* Services preview remains in place on mobile; no forced page jump. */
 
     /* Mobile: hero aur contact par floating button chhupao */
     var fab = document.querySelector(".fab"), contact = document.getElementById("contact");
@@ -2859,10 +3050,11 @@
   #work .trzb .sbar{padding:11px 12px;font-size:12.5px}
 }
 @media (max-width:900px){
+  /* Mobile case-study order: industry/title/tags/description/link first, visual banner second. */
   #work .case,#work .case:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:18px;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
   #work .case:first-of-type{border-top:0;padding-top:0}
-  #work .case>.cv,#work .case:nth-child(even)>.cv{order:1;width:100%}
-  #work .case>div:not(.cv){order:2}
+  #work .case>div:not(.cv){order:1;width:100%}
+  #work .case>.cv,#work .case:nth-child(even)>.cv{order:2;width:100%;margin-top:2px}
   #work .case .trzb{margin:0 auto}
   #work .case h3{margin:6px 0 14px}
   #work .case .tags{margin-bottom:14px}
